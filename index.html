@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>CS405 Project 2 — Space Racer</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="hud-top">
+    Lives: <b id="hud-lives">3 / 3</b> &middot;
+    Score: <b id="hud-score">0</b> &middot;
+    Planet: <b id="hud-distance">3560 m</b> &middot;
+    Speed: <b id="hud-speed">36 m/s</b> &middot;
+    View: <b id="hud-camera">Chase</b>
+  </div>
+
+  <div id="god-banner" class="hidden">
+    GOD MODE (PAUSED) &mdash; Drag: look &middot; WASD: move &middot; Q/E: down/up &middot; Shift: fast &middot; G: return
+  </div>
+
+  <div id="start-overlay" class="overlay">
+    <div class="box">
+      <h1>CS405 Space Racer</h1>
+      <p>Fly to the target planet, dodge or shoot asteroids (+1 point each), and arrive before losing all 3 lives.</p>
+      <table>
+        <tr><td><b>W A S D / Arrows</b></td><td>Steer up / left / down / right</td></tr>
+        <tr><td><b>E or Shift / Q or Z</b></td><td>Speed up / slow down (22–55 m/s)</td></tr>
+        <tr><td><b>Space</b></td><td>Fire laser bolt</td></tr>
+        <tr><td><b>C</b></td><td>Switch camera view (Chase / Cockpit)</td></tr>
+        <tr><td><b>P</b></td><td>Pause / resume game</td></tr>
+        <tr><td><b>G</b></td><td>God mode free camera (G again to return)</td></tr>
+        <tr><td><b>R</b></td><td>Restart without reloading</td></tr>
+      </table>
+      <button id="btn-start" type="button">Start (Enter)</button>
+    </div>
+  </div>
+
+  <div id="pause-overlay" class="overlay hidden">
+    <div class="box">
+      <h2>Paused</h2>
+      <p>Press <b>P</b> to resume or <b>R</b> to restart.</p>
+      <button id="btn-resume" type="button">Resume (P)</button>
+    </div>
+  </div>
+
+  <div id="end-overlay" class="overlay hidden">
+    <div class="box">
+      <h2 id="end-title">You Win!</h2>
+      <p id="end-msg"></p>
+      <p>Final Score: <b id="end-score">0</b></p>
+      <button id="btn-restart" type="button">Restart (R)</button>
+    </div>
+  </div>
+
+  <div id="error-box" class="hidden"></div>
+
+  <div id="hud-tech">Initializing WebGPU…</div>
+  <div id="hud-keys">WASD/Arrows steer &middot; E/Q speed &middot; Space laser &middot; C camera &middot; P pause &middot; G God mode &middot; R restart</div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
