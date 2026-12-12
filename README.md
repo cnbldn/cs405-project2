@@ -2,7 +2,7 @@
 
 3D space-racer game built with **Three.js r187 (`0.187.0`)**, **`WebGPURenderer`**, and **TSL**.
 
-- **GitHub Repository:** `https://github.com/cnbldn/cs405-project2-spaceracer`
+- **GitHub Repository:** `https://github.com/cnbldn/cs405-project2`
 
 ## How to Run
 
