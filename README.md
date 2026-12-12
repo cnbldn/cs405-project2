@@ -51,8 +51,12 @@ Open the local URL printed by Vite (typically `http://localhost:5173`) in Chrome
   - `assets/spacecraft-hull/` (`albedo.png`, `normal.png`, `roughness.png`): CraftPBR spacecraft hull PBR texture set (CC0).
   - `assets/rock/` (`rock_04_diff_1k.jpg`, `rock_04_nor_gl_1k.png`, `rock_04_rough_1k.jpg`): Poly Haven `Rock 04` PBR texture set (CC0 1.0).
 - **Reused / Adapted Code:**
-  - `sphUV` and `wrapped` (`src/shaders.js`) adapted from Week 9 `race/_build/game.src.js` (Steps 4–6).
-  - Shadow-map setup, render-pass counter (`src/main.js`), and free-camera movement (`src/camera.js`) adapted from Week 9 `race/_build/game.src.js` (Steps 13–14) and `race/lib.js`.
+  - `sphUV`, `wrapped`, `makePlanetMaterial`, and `makeSkyMaterial` (`src/shaders.js`), along with the camera-centred sky dome and `EquirectangularReflectionMapping` `scene.environment` setup (`src/main.js`, `src/textures.js`), adapted from Week 9 `race/_build/game.src.js` (Steps 4–6) and `lab7-solution/envlab.js`.
+  - `colourTexture` / `loadAsync` texture configuration (`SRGBColorSpace`, mipmaps, `getMaxAnisotropy()`, wrapping modes in `src/textures.js`) adapted from Week 9 `race/_build/game.src.js` (Step 2) and `lab7-solution/main.js`.
+  - Directional `PCFShadowMap` setup and ship-following orthographic shadow box (`src/main.js`) adapted from Week 9 `race/_build/game.src.js` (Steps 13–14).
+  - Animation-loop boilerplate in `src/main.js` (`renderer.render` pass-counter wrapper, `0.05 s` `realDt` clamp, `dt = 0` pause freeze, 0.5 s FPS window, resize handler, and `key` / `setPointerCapture` drag listeners) adapted from `run()` in Week 9 `race/lib.js`.
+  - God-mode free-camera controls (`enterGodMode`, `turnFree`, `updateFree` in `src/camera.js`) adapted from `CameraRig` (`startFree`, `turnFree`, `updateFree`) in Week 9 `race/lib.js` (with the ground-plane `y` clamp removed for space flight).
+  - `InstancedMesh` transform/colour updates (`Matrix4.compose`, `setMatrixAt`, `setColorAt` in `src/asteroids.js`) and `+z`-forward local frame / `traverse` shadow setup (`src/ship.js`) adapted from `buildScenery` and `makeCar` in Week 9 `race/lib.js`.
 - **AI Use (Google Gemini):**
   - Asked Gemini to explain parts of the Week 9 reference codebase (`race/_build/game.src.js`, `race/lib.js`); kept the takeaways when adapting `sphUV`, shadow setup, and free-camera controls.
   - Asked Gemini for cleanup and refactoring suggestions; kept module simplifications across `src/`.
